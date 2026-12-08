@@ -319,28 +319,7 @@ body:not(.locked) .music { opacity: 1; visibility: visible; transition: opacity 
 .lightbox__close { position: absolute; top: 12px; right: 18px; background: none; border: 0; color: var(--gold-light); font-size: 2.6rem; cursor: pointer; line-height: 1; }
 
 /* ===== RSVP ===== */
-.rsvp { text-align: left; margin-top: 2rem; background: #fff; padding: 1.6rem 1.3rem; border-radius: 18px; border: 1px solid rgba(201,162,75,.6); box-shadow: 0 14px 40px rgba(58,10,24,.1); }
-.field { display: block; border: 0; padding: 0; margin: 0 0 1.2rem; min-width: 0; }
-.field > span, .field > legend { display: block; font-family: var(--font-display); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--maroon-800); margin-bottom: .45rem; padding: 0; }
-.field small { text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: .95rem; color: var(--ink-soft); }
-.field input[type=text], .field select, .field textarea {
-  width: 100%; font: inherit; font-size: 1.1rem; color: var(--ink); background: var(--ivory); padding: .8rem 1rem;
-  border: 1px solid rgba(148,112,31,.5); border-radius: 10px; outline: none; transition: border-color .3s, box-shadow .3s;
-}
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold-dark); box-shadow: 0 0 0 3px rgba(201,162,75,.3); }
-.choice, .checks { display: grid; gap: .5rem; }
-.choice label, .checks label { position: relative; cursor: pointer; }
-.choice input, .checks input { position: absolute; opacity: 0; }
-.choice label span, .checks label span {
-  display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem; border: 1px solid rgba(148,112,31,.4); border-radius: 10px; background: var(--ivory); transition: all .25s;
-}
-.checks label span::before, .choice label span::before { content: ""; width: 16px; height: 16px; flex: none; border: 1.5px solid var(--gold-dark); border-radius: 4px; transition: all .25s; }
-.choice label span::before { border-radius: 50%; }
-.choice input:checked + span, .checks input:checked + span { background: var(--maroon-800); color: var(--gold-light); border-color: var(--maroon-800); }
-.choice input:checked + span::before, .checks input:checked + span::before { background: var(--gold); border-color: var(--gold); box-shadow: inset 0 0 0 3px var(--maroon-800); }
-.choice input:focus-visible + span, .checks input:focus-visible + span { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
-@media (min-width: 520px) { .choice { grid-template-columns: 1fr 1fr; } .checks { grid-template-columns: 1fr 1fr; } }
-.form-error { color: #a31d2e; font-style: italic; margin: 0 0 1rem; }
+.rsvp-cta { margin-top: 2rem; }
 .form-note { text-align: center; margin: 1rem 0 0; font-size: 1rem; color: var(--ink-soft); }
 .thanks { margin-top: 2rem; padding: 2rem 1rem; background: var(--maroon-900); border: 1px solid var(--gold); border-radius: 18px; color: var(--cream); animation: rise 1s var(--ease) both; }
 .thanks svg { width: 56px; height: 56px; color: var(--gold); animation: spin 18s linear infinite; }

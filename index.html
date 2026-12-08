@@ -203,10 +203,6 @@
       </div>
       <p class="count__msg" id="cdMsg" hidden></p>
       <p class="lead reveal">Sunday, 17<sup>th</sup> January 2027 · Barat Aagman at 12:00 pm</p>
-      <div class="btn-row reveal">
-        <a class="btn btn--gold" id="icsBtn" href="#">Add to Calendar</a>
-        <a class="btn btn--ghost" id="gcalBtn" target="_blank" rel="noopener" href="#">Google Calendar</a>
-      </div>
     </div>
   </section>
 
@@ -350,57 +346,16 @@
       <p class="eyebrow reveal">Kindly respond</p>
       <h2 class="title reveal">RSVP</h2>
       <span class="orn reveal" data-orn></span>
-      <p class="lead reveal">Your presence will make our celebration complete. Let us know you're coming — your reply opens in WhatsApp so it reaches the family instantly.</p>
+      <p class="lead reveal">Your presence will make our celebration complete. Let the family know you're coming with a single tap.</p>
 
-      <form class="rsvp reveal" id="rsvpForm" novalidate>
-        <label class="field">
-          <span>Your Name</span>
-          <input type="text" id="rsvpName" name="name" autocomplete="name" required placeholder="e.g. Mr. &amp; Mrs. Sharma">
-        </label>
-
-        <fieldset class="field">
-          <legend>Will you attend?</legend>
-          <div class="choice">
-            <label><input type="radio" name="attend" value="yes" checked><span>Joyfully accepts</span></label>
-            <label><input type="radio" name="attend" value="no"><span>Regretfully declines</span></label>
-          </div>
-        </fieldset>
-
-        <div id="rsvpMore">
-          <label class="field">
-            <span>Number of Guests</span>
-            <select id="rsvpGuests" name="guests">
-              <option>1</option><option selected>2</option><option>3</option><option>4</option>
-              <option>5</option><option>6</option><option>7</option><option>8+</option>
-            </select>
-          </label>
-
-          <fieldset class="field">
-            <legend>Events you'll attend</legend>
-            <div class="checks">
-              <label><input type="checkbox" name="events" value="Pallav Saatson" checked><span>Pallav Saatson</span></label>
-              <label><input type="checkbox" name="events" value="Haldi Carnival" checked><span>Haldi Carnival</span></label>
-              <label><input type="checkbox" name="events" value="Shaam Shandar (Sangeet)" checked><span>Shaam Shandar</span></label>
-              <label><input type="checkbox" name="events" value="Barat Aagman" checked><span>Barat Aagman</span></label>
-              <label><input type="checkbox" name="events" value="Hast Melap" checked><span>Hast Melap</span></label>
-            </div>
-          </fieldset>
-        </div>
-
-        <label class="field">
-          <span>Blessings &amp; Wishes <small>(optional)</small></span>
-          <textarea id="rsvpMsg" name="message" rows="3" placeholder="Share a message for the couple…"></textarea>
-        </label>
-
-        <p class="form-error" id="rsvpError" role="alert" hidden></p>
-        <button class="btn btn--gold btn--block" type="submit">Send RSVP via WhatsApp</button>
-        <p class="form-note">Prefer a call? Reach us at <a href="tel:+919879135706">+91 98791 35706</a></p>
-      </form>
-
+      <div class="rsvp-cta reveal">
+        <a class="btn btn--gold" id="rsvpBtn" target="_blank" rel="noopener" href="#">We Are Joining the Ceremony</a>
+        <p class="form-note">One tap opens WhatsApp with your message ready to send.<br>Prefer a call? <a href="tel:+919879135706">+91 98791 35706</a></p>
+      </div>
       <div class="thanks" id="rsvpThanks" hidden>
         <svg><use href="#rosette"/></svg>
         <h3 class="script gold-text">Thank You</h3>
-        <p>Your response is ready to send. If WhatsApp did not open, <a id="rsvpRetry" href="#" target="_blank" rel="noopener">tap here</a>.</p>
+        <p>We can't wait to celebrate with you. If WhatsApp did not open, <a id="rsvpRetry" href="#" target="_blank" rel="noopener">tap here</a>.</p>
       </div>
     </div>
   </section>

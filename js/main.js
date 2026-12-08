@@ -29,7 +29,6 @@
     $('#splashGuest').hidden = false;
     $('#heroGuest').textContent = `Dear ${guest}, you are cordially invited`;
     $('#heroGuest').hidden = false;
-    $('#rsvpName').value = guest;
   }
 
   /* ---------- Music (file if provided, otherwise a soft generated ambience) ---------- */
@@ -213,24 +212,7 @@
   const timer = setInterval(tickCountdown, 1000);
   tickCountdown();
 
-  /* ---------- Calendar, directions, sharing ---------- */
-  const eventTitle = 'Riya weds Dr. Ritesh — Wedding Celebrations';
-  const eventDesc = '16 Jan: Pallav Saatson 8:00 am, Haldi Carnival 11:30 am (dress code: Skyblue), Shaam Shandar – Laada (Sangeet) 6:00 pm. 17 Jan: Barat Aagman 12:00 pm, Hast Melap 2:00 pm.';
-  const startUTC = '20270116T023000Z', endUTC = '20270117T113000Z';
-  $('#gcalBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-    + `&text=${encodeURIComponent(eventTitle)}&dates=${startUTC}/${endUTC}`
-    + `&details=${encodeURIComponent(eventDesc)}&location=${encodeURIComponent(VENUE_QUERY)}`;
-  $('#icsBtn').addEventListener('click', e => {
-    e.preventDefault();
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RiyaWedsRitesh//EN', 'BEGIN:VEVENT',
-      'UID:riya-weds-ritesh-2027@riyawedsritesh', `DTSTAMP:${startUTC}`, `DTSTART:${startUTC}`, `DTEND:${endUTC}`,
-      `SUMMARY:${eventTitle}`, `DESCRIPTION:${eventDesc}`, `LOCATION:${VENUE_QUERY}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-    const a = Object.assign(document.createElement('a'), {
-      href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'Riya-Weds-Ritesh.ics'
-    });
-    document.body.appendChild(a); a.click(); a.remove();
-  });
-
+  /* ---------- Directions, sharing ---------- */
   $('#dirBtn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(VENUE_QUERY)}`;
 
   const shareUrl = location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href;
@@ -280,40 +262,12 @@
   lb.addEventListener('click', () => { lb.hidden = true; });
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
 
-  /* ---------- RSVP → WhatsApp ---------- */
-  const form = $('#rsvpForm');
-  const more = $('#rsvpMore');
-  $$('input[name=attend]', form).forEach(r => r.addEventListener('change', () => {
-    more.hidden = form.attend.value === 'no';
-  }));
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const err = $('#rsvpError');
-    const name = $('#rsvpName').value.trim();
-    if (!name) {
-      err.textContent = 'Please tell us your name.'; err.hidden = false; $('#rsvpName').focus(); return;
-    }
-    err.hidden = true;
-    const attending = form.attend.value === 'yes';
-    const events = $$('input[name=events]:checked', form).map(c => c.value);
-    const lines = [
-      '*RSVP — Riya & Dr. Ritesh Wedding*',
-      `Name: ${name}`,
-      `Response: ${attending ? 'Joyfully accepts 🎉' : 'Regretfully declines'}`
-    ];
-    if (attending) {
-      lines.push(`Guests: ${form.guests.value}`);
-      lines.push(`Events: ${events.length ? events.join(', ') : 'To be confirmed'}`);
-    }
-    const msg = form.message.value.trim();
-    if (msg) lines.push(`Wishes: ${msg}`);
-    const url = `https://wa.me/${HOST_WA}?text=${encodeURIComponent(lines.join('\n'))}`;
-    $('#rsvpRetry').href = url;
-    form.hidden = true;
-    $('#rsvpThanks').hidden = false;
-    $('#rsvpThanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    window.open(url, '_blank', 'noopener');
-  });
+  /* ---------- RSVP: one-tap WhatsApp message ---------- */
+  const rsvpText = `We are joining the ceremony of Riya & Dr. Ritesh 🎉${guest ? `\n— ${guest}` : ''}`;
+  const rsvpUrl = `https://wa.me/${HOST_WA}?text=${encodeURIComponent(rsvpText)}`;
+  $('#rsvpBtn').href = rsvpUrl;
+  $('#rsvpRetry').href = rsvpUrl;
+  $('#rsvpBtn').addEventListener('click', () => { $('#rsvpThanks').hidden = false; });
 
   /* ---------- Falling petals ---------- */
   if (!reduceMotion) {

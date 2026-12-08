@@ -13,7 +13,7 @@ A dedicated wedding website project for Riya and Ritesh. This repository is sepa
 
 A dependency-free static site (HTML, CSS, JavaScript) — no build step. Vercel serves it as-is.
 
-**Features:** royal maroon & gold theme, opening splash, hero, couple introduction, live countdown (to 17 Jan 2027, 12:00 IST), event schedule, family details, venue with map, photo gallery, RSVP (sent to the host via WhatsApp), add-to-calendar, WhatsApp share, soft background music, floating petals, and a mobile-first responsive layout.
+**Features:** royal maroon & gold theme, opening splash, hero, couple introduction, live countdown (to 17 Jan 2027, 12:00 IST), event schedule, family details, venue with map, photo gallery, RSVP (one tap opens a ready WhatsApp message to the host: "We are joining the ceremony"), WhatsApp share, soft background music, floating petals, and a mobile-first responsive layout.
 
 ### Customising
 

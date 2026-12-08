@@ -75,6 +75,70 @@
   }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
   $$('.reveal').forEach(el => { if (!el.closest('#hero')) io.observe(el); });
 
+  /* ---------- Scratch-to-reveal wedding date ---------- */
+  const dateEl = $('.hero__date');
+  if (dateEl && !reduceMotion) (document.fonts?.ready || Promise.resolve()).then(() => {
+    const cv = document.createElement('canvas');
+    cv.className = 'scratch-cv';
+    cv.setAttribute('aria-hidden', 'true');
+    dateEl.appendChild(cv);
+    const g = cv.getContext('2d', { willReadFrequently: true });
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = dateEl.clientWidth, h = dateEl.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    g.scale(dpr, dpr);
+
+    // gold foil
+    const foil = g.createLinearGradient(0, 0, w, h);
+    foil.addColorStop(0, '#8a6a22'); foil.addColorStop(.25, '#e8c66a');
+    foil.addColorStop(.5, '#fff2c4'); foil.addColorStop(.75, '#d9a73f'); foil.addColorStop(1, '#8a6a22');
+    g.fillStyle = foil; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < w * h / 6; i++) {          // speckle texture
+      g.fillStyle = Math.random() < .5 ? 'rgba(255,255,255,.18)' : 'rgba(90,60,10,.18)';
+      g.fillRect(Math.random() * w, Math.random() * h, 1.2, 1.2);
+    }
+    g.fillStyle = 'rgba(74,48,8,.85)';
+    g.font = '600 .72rem "Cinzel", "Times New Roman", serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('✦  SCRATCH TO REVEAL  ✦', w / 2, h / 2);
+
+    g.globalCompositeOperation = 'destination-out';
+    g.lineCap = g.lineJoin = 'round';
+    g.lineWidth = 34;
+
+    let last = null, finished = false, checkAt = 0;
+    const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * w / r.width, y: (e.clientY - r.top) * h / r.height }; };
+    const cleared = () => {
+      const d = g.getImageData(0, 0, cv.width, cv.height).data;
+      let n = 0, total = 0;
+      for (let i = 3; i < d.length; i += 4 * 24) { total++; if (d[i] < 128) n++; }
+      return n / total;
+    };
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      cv.classList.add('done');
+      setTimeout(() => cv.remove(), 1000);
+    };
+    const draw = e => {
+      if (!last || finished) return;
+      const p = pos(e);
+      g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke();
+      last = p;
+      const now = performance.now();
+      if (now - checkAt > 150) { checkAt = now; if (cleared() > .5) finish(); }
+    };
+    cv.addEventListener('pointerdown', e => {
+      cv.setPointerCapture(e.pointerId);
+      last = pos(e);
+      g.beginPath(); g.arc(last.x, last.y, 17, 0, Math.PI * 2); g.fill();
+    });
+    cv.addEventListener('pointermove', draw);
+    const end = () => { last = null; if (!finished && cleared() > .5) finish(); };
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+  });
+
   const nav = $('#nav');
   const hero = $('#hero');
   const onScroll = () => nav.classList.toggle('show', scrollY > hero.offsetHeight * .6);

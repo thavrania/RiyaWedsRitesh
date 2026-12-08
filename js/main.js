@@ -228,40 +228,6 @@
     setTimeout(() => { btn.textContent = 'Copy Link'; }, 2200);
   });
 
-  /* ---------- Gallery (drop photos in assets/gallery/1.jpg … 6.jpg) ---------- */
-  const captions = ['Forever begins', 'Two hearts, one story', 'Blessings of the elders', 'Joyful moments', 'Written in the stars', 'Happily ever after'];
-  const shapes = ['a', 'b', 'c', 'd', 'a', 'b'];
-  const grid = $('#galleryGrid');
-  captions.forEach((cap, i) => {
-    const n = i + 1;
-    const placeholder = () => {
-      const f = document.createElement('figure');
-      f.className = `shot shot--ph shot--${shapes[i]} reveal`;
-      f.innerHTML = `${SVG_ROSETTE}<span>${cap}</span>`;
-      return f;
-    };
-    const slot = placeholder();
-    grid.appendChild(slot);
-    io.observe(slot);
-    const img = new Image();
-    img.alt = `Riya & Dr. Ritesh — ${cap}`;
-    img.loading = 'lazy';
-    img.onload = () => {
-      const f = document.createElement('figure');
-      f.className = 'shot reveal';
-      f.appendChild(img);
-      f.addEventListener('click', () => openLightbox(img.src, img.alt));
-      slot.replaceWith(f);
-      io.observe(f);
-    };
-    img.src = `assets/gallery/${n}.jpg`;
-  });
-
-  const lb = $('#lightbox');
-  const openLightbox = (src, alt) => { $('img', lb).src = src; $('img', lb).alt = alt; lb.hidden = false; };
-  lb.addEventListener('click', () => { lb.hidden = true; });
-  addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
-
   /* ---------- RSVP: one-tap WhatsApp message ---------- */
   const rsvpText = `We are joining the ceremony of Riya & Dr. Ritesh 🎉${guest ? `\n— ${guest}` : ''}`;
   const rsvpUrl = `https://wa.me/${HOST_WA}?text=${encodeURIComponent(rsvpText)}`;

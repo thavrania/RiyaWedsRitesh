@@ -1,4 +1,4 @@
-﻿# Riya Weds Ritesh — Wedding Website
+# Riya Weds Ritesh — Wedding Website
 
 A dedicated wedding website project for Riya and Ritesh. This repository is separate from any earlier wedding website repository.
 
@@ -7,7 +7,7 @@ A dedicated wedding website project for Riya and Ritesh. This repository is sepa
 - **GitHub repository:** [thavrania/RiyaWedsRitesh](https://github.com/thavrania/RiyaWedsRitesh)
 - **Vercel project name:** `RiyaWedsRitesh`
 - **Production branch:** `main`
-- **Suggested deployment URL:** [riyawedsritesh.vercel.app](https://riyawedsritesh.vercel.app) — subject to Vercel domain availability.
+- **Live site:** [riya-weds-ritesh.vercel.app](https://riya-weds-ritesh.vercel.app)
 
 ## Application status
 
@@ -19,7 +19,7 @@ A dependency-free static site (HTML, CSS, JavaScript) — no build step. Vercel 
 
 - **Portraits (optional):** `assets/riya.png` and `assets/ritesh.png`.
 - **Music:** a soft ambient track is generated in the browser. To use your own, add `assets/music.mp3` (it is picked up automatically).
-- **Personalised links:** append `?guest=Name`, e.g. `https://riyawedsritesh.vercel.app/?guest=Sharma%20Family`, to greet each guest by name on WhatsApp.
+- **Personalised links:** append `?guest=Name`, e.g. `https://riya-weds-ritesh.vercel.app/?guest=Sharma%20Family`, to greet each guest by name on WhatsApp.
 - **Details:** dates, host number and venue are at the top of `js/main.js`; text content is in `index.html`.
 
 ## Deploy with Vercel

@@ -31,106 +31,15 @@
     $('#heroGuest').hidden = false;
   }
 
-  /* ---------- Music (file if provided, otherwise a soft generated ambience) ---------- */
+  /* ---------- Music: plays assets/music.mp3 on loop ---------- */
   const Music = (() => {
-    let ctx, master, padTimer, melodyTimer, audioEl, useFile = null, playing = false, chordIdx = 0;
-    const chords = [
-      { pad: [146.83, 185.0, 220.0, 293.66], mel: [587.33, 739.99, 880.0, 659.25] },
-      { pad: [123.47, 146.83, 185.0, 246.94], mel: [493.88, 587.33, 739.99, 659.25] },
-      { pad: [98.0, 123.47, 146.83, 196.0], mel: [493.88, 587.33, 783.99, 659.25] },
-      { pad: [110.0, 138.59, 164.81, 220.0], mel: [554.37, 659.25, 880.0, 739.99] }
-    ];
-
-    const buildImpulse = (c, secs = 3) => {
-      const len = c.sampleRate * secs, buf = c.createBuffer(2, len, c.sampleRate);
-      for (let ch = 0; ch < 2; ch++) {
-        const d = buf.getChannelData(ch);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
-      }
-      return buf;
-    };
-
-    const initCtx = () => {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;
-      ctx = new AC();
-      master = ctx.createGain();
-      master.gain.value = 0;
-      const comp = ctx.createDynamicsCompressor();
-      const wet = ctx.createGain(); wet.gain.value = .55;
-      const dry = ctx.createGain(); dry.gain.value = .6;
-      const verb = ctx.createConvolver(); verb.buffer = buildImpulse(ctx);
-      const delay = ctx.createDelay(1); delay.delayTime.value = .42;
-      const fb = ctx.createGain(); fb.gain.value = .32;
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
-      delay.connect(lp); lp.connect(fb); fb.connect(delay);
-      const bus = ctx.createGain();
-      bus.connect(dry); bus.connect(verb); bus.connect(delay);
-      verb.connect(wet); delay.connect(wet);
-      dry.connect(comp); wet.connect(comp); comp.connect(master); master.connect(ctx.destination);
-      ctx.bus = bus;
-      return true;
-    };
-
-    const voice = (freq, type, start, attack, hold, release, peak) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = type; o.frequency.value = freq;
-      g.gain.setValueAtTime(0, start);
-      g.gain.linearRampToValueAtTime(peak, start + attack);
-      g.gain.setValueAtTime(peak, start + attack + hold);
-      g.gain.exponentialRampToValueAtTime(0.0001, start + attack + hold + release);
-      o.connect(g); g.connect(ctx.bus);
-      o.start(start); o.stop(start + attack + hold + release + .1);
-    };
-
-    const playChord = () => {
-      const now = ctx.currentTime, c = chords[chordIdx % chords.length];
-      c.pad.forEach((f, i) => {
-        voice(f, 'sine', now, 2.2, 3.8, 3.2, .05);
-        voice(f * 1.003, 'triangle', now, 2.6, 3.4, 3.2, .018 + i * .002);
-      });
-      chordIdx++;
-    };
-
-    const playBell = () => {
-      const c = chords[(chordIdx - 1 + chords.length) % chords.length];
-      if (Math.random() < .35) return;
-      const f = c.mel[Math.floor(Math.random() * c.mel.length)], now = ctx.currentTime;
-      voice(f, 'sine', now, .01, .05, 2.6, .075);
-      voice(f * 2, 'sine', now, .01, .02, 1.4, .02);
-    };
-
+    const audio = Object.assign(new Audio('assets/music.mp3'), { loop: true, volume: .5, preload: 'auto' });
+    let playing = false;
     const start = async () => {
-      if (useFile === null) {
-        try { useFile = (await fetch('assets/music.mp3', { method: 'HEAD' })).ok; } catch { useFile = false; }
-      }
-      if (useFile) {
-        audioEl = audioEl || Object.assign(new Audio('assets/music.mp3'), { loop: true, volume: .5 });
-        try { await audioEl.play(); playing = true; } catch { playing = false; }
-        return playing;
-      }
-      if (!ctx && !initCtx()) return false;
-      await ctx.resume();
-      playChord();
-      clearInterval(padTimer); clearInterval(melodyTimer);
-      padTimer = setInterval(playChord, 6000);
-      melodyTimer = setInterval(playBell, 750);
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.linearRampToValueAtTime(.55, ctx.currentTime + 2.5);
-      playing = true;
-      return true;
+      try { await audio.play(); playing = true; } catch { playing = false; }
+      return playing;
     };
-
-    const stop = () => {
-      playing = false;
-      if (useFile && audioEl) { audioEl.pause(); return; }
-      if (!ctx) return;
-      clearInterval(padTimer); clearInterval(melodyTimer);
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.linearRampToValueAtTime(0, ctx.currentTime + .8);
-      setTimeout(() => { if (!playing) ctx.suspend(); }, 1000);
-    };
-
+    const stop = () => { audio.pause(); playing = false; };
     return { start, stop, get playing() { return playing; } };
   })();
 
